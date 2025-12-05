@@ -8,7 +8,7 @@ void main() {
   Provider.debugCheckInvalidValueType = null;
   runApp(Provider(
       create: (context) => UserProvider(),
-      child:  MyApp()));
+      child: const MyApp()));
 }
 
 class MyApp extends StatefulWidget {

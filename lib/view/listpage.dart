@@ -1,6 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:todo_app/provider/todo_provider.dart';
+
+
 
 class TodoListpage extends StatefulWidget {
   const TodoListpage({super.key});
@@ -10,6 +15,26 @@ class TodoListpage extends StatefulWidget {
 }
 
 class _TodoListpageState extends State<TodoListpage> {
+  @override
+  Future<List> initState() async {
+    // TODO: implement initState
+    super.initState();
+    final response = await http.get(Uri.parse('https://dummyjson.com/todos'));
+    print("data print ho gaya   ${response.body.toString()}");
+    if(response.statusCode==200)
+    {
+      List data = jsonDecode(response.body);
+      print("data print ho gaya   ${data}");
+      return data;
+    }
+    else
+    {
+      throw Exception('no data');
+    }
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,9 +47,9 @@ class _TodoListpageState extends State<TodoListpage> {
           builder: (context, snapshot) {
             final provider = Provider.of<UserProvider>(context);
             return ListView.builder(
-              itemCount: provider.users?.length,
+              itemCount: provider.Data?.length,
               itemBuilder: (context, index) {
-                final data = provider.users?[index];
+                final data = provider.Data?[index];
                 print("dataprinthogaya  ${data}");
                 return ListTile(
                   title: CircleAvatar(
@@ -40,5 +65,3 @@ class _TodoListpageState extends State<TodoListpage> {
     );
   }
 }
-
-
